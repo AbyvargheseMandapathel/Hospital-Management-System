@@ -68,10 +68,20 @@ class Profile(AbstractUser):
     
 # Nurse model
 class Nurse(models.Model):
+    
+    STATUS_CHOICES = [
+        ('Pending', 'Pending'),
+        ('Approved', 'Approved'),
+        ('Rejected', 'Rejected'),
+    ]
+
+    
     user = models.OneToOneField('accounts.Profile', on_delete=models.CASCADE, related_name='nurse')
     phone_number = models.CharField(max_length=15)
     shift = models.CharField(max_length=50, help_text="Shift timing (e.g., Morning, Evening, Night)")
     is_approved = models.BooleanField(default=False)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='Pending')
+
 
     def __str__(self):
         return f"Nurse: {self.user.first_name} {self.user.last_name} ({self.shift})"

@@ -1,6 +1,5 @@
 {% extends base_template %}
 
-
 {% block title %}Nurse Applications{% endblock %}
 
 {% block content %}
@@ -18,41 +17,47 @@
     </div>
     {% endif %}
 
-    <!-- nurse Applications Table -->
-    <div class="overflow-x-auto">
-        <table class="min-w-full table-auto bg-custom-dark border border-gray-700 rounded-lg shadow-md">
-            <thead class="bg-gray-800 text-gray-400">
-                <tr>
-                    <th class="px-6 py-3 text-left text-sm font-medium">Nurse</th>
-                    <th class="px-6 py-3 text-left text-sm font-medium">Shift</th>
-                    <th class="px-6 py-3 text-left text-sm font-medium">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for nurse in nurses %}
-                    <tr class="border-b border-gray-700 hover:bg-gray-700">
-                        <td class="px-6 py-4 text-sm text-gray-300">{{ nurse.user.first_name }} {{ nurse.user.last_name }}</td>
-                        <td class="px-6 py-4 text-sm text-gray-300">{{ nurse.shift }}</td>
-                        <td class="px-6 py-4 space-y-2">
-                            <!-- Approve Button -->
-                            <form method="POST" action="{% url 'approve_nurse' nurse.id %}" class="inline-block">
-                                {% csrf_token %}
-                                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg w-full md:w-auto">
-                                    Approve
-                                </button>
-                            </form>
-                            <!-- Reject Button -->
-                            <form method="POST" action="{% url 'reject_nurse' nurse.id %}" class="inline-block">
-                                {% csrf_token %}
-                                <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg w-full md:w-auto">
-                                    Reject
-                                </button>
-                            </form>
-                        </td>
+    <!-- Nurse Applications Table or Empty State -->
+    {% if nurses %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full table-auto bg-custom-dark border border-gray-700 rounded-lg shadow-md">
+                <thead class="bg-gray-800 text-gray-400">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Nurse</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Shift</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Actions</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+                </thead>
+                <tbody>
+                    {% for nurse in nurses %}
+                        <tr class="border-b border-gray-700 hover:bg-gray-700">
+                            <td class="px-6 py-4 text-sm text-gray-300">{{ nurse.user.first_name }} {{ nurse.user.last_name }}</td>
+                            <td class="px-6 py-4 text-sm text-gray-300">{{ nurse.shift }}</td>
+                            <td class="px-6 py-4 space-y-2">
+                                <!-- Approve Button -->
+                                <form method="POST" action="{% url 'approve_nurse' nurse.id %}" class="inline-block">
+                                    {% csrf_token %}
+                                    <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg w-full md:w-auto">
+                                        Approve
+                                    </button>
+                                </form>
+                                <!-- Reject Button -->
+                                <form method="POST" action="{% url 'reject_nurse' nurse.id %}" class="inline-block">
+                                    {% csrf_token %}
+                                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg w-full md:w-auto">
+                                        Reject
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center py-10">
+            <p class="text-lg text-gray-400">No nurses pending approval.</p>
+        </div>
+    {% endif %}
 </div>
 {% endblock %}

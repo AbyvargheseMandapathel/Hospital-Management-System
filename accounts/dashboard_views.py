@@ -67,7 +67,7 @@ def patient_dashboard(request):
     ).order_by('date', 'start_time')
     
     # Get recent vital records for the patient
-    recent_vitals = VitalRecord.objects.filter(
+    recent_vitals = VitalsRecord.objects.filter(
         appointment__patient=patient
     ).order_by('-recorded_at')[:5]  # Get the 5 most recent vital records
 

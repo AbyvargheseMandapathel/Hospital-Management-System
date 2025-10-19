@@ -136,7 +136,7 @@ EMAIL_USE_SSL = False
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_HOST_USER = 'anoop9746t@gmail.com'
-EMAIL_HOST_PASSWORD = 'pbbqcsjkkmbjkgjy'
+EMAIL_HOST_PASSWORD = 'mnrjhmyuirskuhjf'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 

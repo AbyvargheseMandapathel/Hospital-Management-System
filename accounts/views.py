@@ -293,10 +293,10 @@ def is_doctor_admin(user):
 
 @user_passes_test(is_admin, login_url='login')
 def approve_doctors(request):
-    """ View to fetch and display unapproved doctors """
-
-    doctors = Doctor.objects.filter(is_approved=False).select_related('user')
-    print(doctors)
+    doctors = Doctor.objects.filter(
+        is_approved=False,
+        status='Pending'
+    ).select_related('user')
     return render(request, 'approve_doctors.html', {'doctors': doctors})
 
 @user_passes_test(is_admin, login_url='login')
@@ -321,20 +321,19 @@ def approve_doctor(request, doctor_id):
 
 @user_passes_test(is_admin, login_url='login')
 def reject_doctor(request, doctor_id):
-    """ View to reject and delete an unapproved doctor and send email notification """
     try:
-        doctor = Profile.objects.get(id=doctor_id, user_type='doctor', is_approved=False)
-        
-        # Send rejection email before deleting
-        subject = "Your Doctor Application Has Been Rejected"
-        message = f"Dear {doctor.user.first_name},\n\nWe regret to inform you that your application as a doctor has been rejected. If you have any questions, please contact our support team.\n\nBest regards,\nAdmin Team"
-        send_status_email(doctor.user.email, subject, message)
+        doctor = Doctor.objects.get(id=doctor_id, is_approved=False)  # ← Use Doctor, not Profile
         doctor.status = 'Rejected'
+        doctor.is_approved = False  # already false, but explicit
         doctor.save()
-        messages.success(request, f"Doctor {doctor.user.username} has been rejected and removed.")
-    except Profile.DoesNotExist:
+
+        subject = "Your Doctor Application Has Been Rejected"
+        message = f"Dear {doctor.user.first_name},\n\nWe regret to inform you..."
+        send_status_email(doctor.user.email, subject, message)
+
+        messages.success(request, f"Doctor {doctor.user.username} has been rejected.")
+    except Doctor.DoesNotExist:
         messages.error(request, "Doctor not found or already rejected.")
-    
     return redirect('approve_doctors')
 
 
@@ -1186,9 +1185,11 @@ def change_shift_view(request):
 
 @user_passes_test(is_admin, login_url='login')
 def approve_nurses(request):
-    """ View to fetch and display unapproved nurses """
-
-    nurses = Nurse.objects.filter(is_approved=False).select_related('user')
+    """ View to fetch and display unapproved nurses with 'Pending' status """
+    nurses = Nurse.objects.filter(
+        is_approved=False,
+        status='Pending'
+    ).select_related('user')
     print(nurses)
     return render(request, 'approve_nurses.html', {'nurses': nurses})
 
@@ -1216,20 +1217,18 @@ def approve_nurse(request, nurse_id):
 
 @user_passes_test(is_admin, login_url='login')
 def reject_nurse(request, nurse_id):
-    """ View to reject and delete an unapproved doctor and send email notification """
+    """ View to reject an unapproved nurse and send email notification """
     try:
-        nurse = Profile.objects.get(id=nurse_id, user_type='nurse', is_approved=False)
-        
-        # Send rejection email before deleting
-        subject = "Your nurse Application Has Been Rejected"
-        message = f"Dear {nurse.user.first_name},\n\nWe regret to inform you that your application as a doctor has been rejected. If you have any questions, please contact our support team.\n\nBest regards,\nAdmin Team"
+        nurse = Nurse.objects.get(id=nurse_id, is_approved=False)
+        # Send rejection email
+        subject = "Your Nurse Application Has Been Rejected"
+        message = f"Dear {nurse.user.first_name},\n\nWe regret to inform you that your application as a nurse has been rejected. If you have any questions, please contact our support team.\n\nBest regards,\nAdmin Team"
         send_status_email(nurse.user.email, subject, message)
         nurse.status = 'Rejected'
         nurse.save()
-        messages.success(request, f"Nurse {nurse.user.username} has been rejected and removed.")
-    except Profile.DoesNotExist:
-        messages.error(request, "Doctor not found or already rejected.")
-    
+        messages.success(request, f"Nurse {nurse.user.username} has been rejected.")
+    except Nurse.DoesNotExist:
+        messages.error(request, "Nurse not found or already rejected.")
     return redirect('approve_nurses')
 
 def disable_secret_key():
@@ -1483,4 +1482,3 @@ def doctors(request):
     }
     
     return render(request, 'doctors.html', context)
-

@@ -1,14 +1,17 @@
 # Hospital-Management-System
 
+> Jupyter Notebook project: Hospital-Management-System
+
 ## About
 
-No description has been written yet.
+This is a Jupyter Notebook project. A fuller description still needs to be written by the owner.
+
+## Tech stack
 
 - **Main language:** Jupyter Notebook
-- **Origin:** This is an original repository.
-- **Last updated:** 2025-10-19
+- **Key dependencies:** ﻿asgiref, contourpy, cycler, Django, fonttools, joblib, kiwisolver, matplotlib, numpy, packaging, pandas, pillow
 
-## Files
+## Project structure
 
 - `.gitignore`
 - `accounts/`
@@ -25,6 +28,17 @@ No description has been written yet.
 - `requirements.txt`
 - `train.py`
 
+## Getting started
+
+```bash
+pip install -r requirements.txt
+python manage.py runserver
+```
+
 ## Status
 
-Work in progress. Add setup and usage steps here once they are confirmed.
+Last updated 2026-12-17.
+
+## License
+
+No license file yet.
